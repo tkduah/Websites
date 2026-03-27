@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Odo Nyera Fie Kwan – About Us</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body { padding-top: 68px; }
+
+    /* SPLIT SECTION */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+    }
+    .about-visual {
+      background: var(--brown);
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 380px;
+    }
+    .about-pattern {
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(0deg,   transparent 0, transparent 29px, rgba(200,146,42,0.15) 30px),
+        repeating-linear-gradient(90deg,  transparent 0, transparent 29px, rgba(200,146,42,0.15) 30px);
+    }
+    .about-icon { position: relative; z-index: 1; font-size: 6rem; opacity: 0.8; }
+    .about-text { padding: 4.5rem 5%; background: var(--white); }
+
+    /* VALUES */
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .value-card {
+      padding: 1.4rem;
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+    }
+    .value-card h4 { font-family: 'Playfair Display', serif; color: var(--brown); margin-bottom: 0.4rem; font-size: 1rem; }
+    .value-card p  { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+    /* TEAM */
+    .team-section { padding: 4rem 5%; background: var(--cream); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .team-card { text-align: center; }
+    .team-avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--brown);
+      margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      border: 3px solid var(--gold);
+    }
+    .team-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--brown); margin-bottom: 0.25rem; }
+    .team-role { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    @media (max-width: 860px) {
+      .about-split  { grid-template-columns: 1fr; }
+      .values-grid  { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Odo Nyera <span>Fie Kwan</span></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html" class="active">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- SPLIT INTRO -->
+  <div class="about-split">
+    <div class="about-visual">
+      <div class="about-pattern"></div>
+      <div class="about-icon">🍲</div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Who We Are</p>
+      <h2 class="section-title">A Kitchen Born<br>from <em>Love</em></h2>
+      <div class="divider"></div>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">
+        Odo Nyera Fie Kwan — a beloved Twi proverb meaning
+        <strong>"love never loses its way home"</strong> — captures the essence of everything we do.
+        Founded in Ayeduase, Kumasi, our restaurant began as a small family canteen and has grown
+        into a cherished dining destination for students, families, and food lovers across the city.
+      </p>
+      <p style="color:var(--muted);line-height:1.8;">
+        Every dish is crafted with locally sourced ingredients, traditional techniques, and the same
+        passion that has guided Ghanaian cooking for centuries. We believe food is community,
+        and our table is always open.
+      </p>
+      <div class="values-grid">
+        <div class="value-card">
+          <h4>🌿 Fresh &amp; Local</h4>
+          <p>All ingredients sourced fresh from Kumasi Central Market daily.</p>
+        </div>
+        <div class="value-card">
+          <h4>🔥 Traditional Recipes</h4>
+          <p>Authentic Ghanaian methods passed down through generations.</p>
+        </div>
+        <div class="value-card">
+          <h4>🤝 Community First</h4>
+          <p>We support local farmers and give back to our Ayeduase community.</p>
+        </div>
+        <div class="value-card">
+          <h4>🛵 Fast Delivery</h4>
+          <p>Hot meals delivered to your door across Ayeduase &amp; nearby areas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="team-section">
+    <p class="section-label">The People</p>
+    <h2 class="section-title">Meet Our <em>Team</em></h2>
+    <div class="divider"></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍🍳</div>
+        <div class="team-name">Kofi Mensah</div>
+        <div class="team-role">Head Chef</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍🍳</div>
+        <div class="team-name">Abena Asante</div>
+        <div class="team-role">Sous Chef</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🧑‍💼</div>
+        <div class="team-name">Kwame Boateng</div>
+        <div class="team-role">Restaurant Manager</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍💼</div>
+        <div class="team-name">Akosua Frimpong</div>
+        <div class="team-role">Delivery Coordinator</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Odo Nyera Fie Kwan</div>
+    <div class="footer-tagline">Authentic Ghanaian Cuisine · Ayeduase, Kumasi</div>
+    <div class="footer-kente"></div>
+    <div class="footer-copy">&copy; 2025 Odo Nyera Fie Kwan. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

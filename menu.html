@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Odo Nyera Fie Kwan – Menu</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body { padding-top: 68px; }
+
+    .menu-hero {
+      background: var(--brown);
+      padding: 4.5rem 5% 3rem;
+      text-align: center;
+    }
+    .menu-hero .section-label { color: var(--gold-lt); }
+    .menu-hero .section-title { color: var(--white); }
+    .menu-hero .divider { margin: 1rem auto 0; }
+
+    .menu-filter {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      justify-content: center;
+      padding: 2rem 5%;
+      background: var(--white);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .filter-btn {
+      padding: 0.5rem 1.4rem;
+      border: 1.5px solid var(--gold);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--brown);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .filter-btn.active,
+    .filter-btn:hover { background: var(--gold); color: var(--white); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 2rem;
+      padding: 3rem 5%;
+    }
+    .menu-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+      transition: transform .25s, box-shadow .25s;
+      display: none;
+    }
+    .menu-card.visible { display: block; }
+    .menu-card:hover { transform: translateY(-5px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+
+    .card-img-placeholder {
+      width: 100%; height: 185px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .bg-soup  { background: #7B3B1A; }
+    .bg-rice  { background: #8B6914; }
+    .bg-stew  { background: #912B12; }
+    .bg-bread { background: #B8862A; }
+    .bg-drink { background: #2E5C36; }
+    .bg-snack { background: #4A2E0A; }
+
+    .card-body { padding: 1.3rem 1.4rem 1.6rem; }
+    .card-category { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; }
+    .card-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--brown); margin-bottom: 0.4rem; }
+    .card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .card-price { font-size: 1.1rem; font-weight: 600; color: var(--brown); }
+    .card-order {
+      padding: 0.45rem 1.1rem;
+      background: var(--gold);
+      color: var(--white);
+      border: none; border-radius: 2px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: background .2s;
+    }
+    .card-order:hover { background: var(--brown); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Odo Nyera <span>Fie Kwan</span></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="active">Menu</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="menu-hero">
+    <p class="section-label">Our Kitchen</p>
+    <h2 class="section-title" style="color:var(--white);">The <em style="color:var(--gold);">Menu</em></h2>
+    <div class="divider" style="margin: 1rem auto 0;"></div>
+  </div>
+
+  <div class="menu-filter">
+    <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+    <button class="filter-btn" onclick="filterMenu('soup',  this)">Soups &amp; Stews</button>
+    <button class="filter-btn" onclick="filterMenu('rice',  this)">Rice Dishes</button>
+    <button class="filter-btn" onclick="filterMenu('bread', this)">Fufu &amp; Banku</button>
+    <button class="filter-btn" onclick="filterMenu('snack', this)">Snacks</button>
+    <button class="filter-btn" onclick="filterMenu('drink', this)">Drinks</button>
+  </div>
+
+  <div class="menu-grid">
+
+    <!-- SOUPS & STEWS -->
+    <div class="menu-card visible" data-cat="soup">
+      <div class="card-img-placeholder bg-soup"><img src="https://i0.wp.com/www.azmerarestaurant.com/wp-content/uploads/2025/12/fufu-goat-2.jpg?resize=1024%2C1024&ssl=1" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Soups &amp; Stews</div>
+        <div class="card-name">Fufu &amp; Light Soup</div>
+        <div class="card-desc">Pounded cassava &amp; plantain served with a rich, spiced palm-base soup and tender goat meat.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 35</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="soup">
+      <div class="card-img-placeholder bg-soup"><img src="https://lowcarbafrica.com/wp-content/uploads/2020/12/Banga-Soup-Palm-Nut-Soup-1-1.webp" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;">
+	   </div>
+      <div class="card-body">
+        <div class="card-category">Soups &amp; Stews</div>
+        <div class="card-name">Palmnut Soup</div>
+        <div class="card-desc">Slow-cooked palm fruit soup with smoked fish, fresh crabs, and aromatic spices.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 40</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="soup">
+      <div class="card-img-placeholder bg-stew"><img src="https://www.seriouseats.com/thmb/CkReVnA5jQn1pzZz77PUe1V5lbE=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/__opt__aboutcom__coeus__resources__content_migration__serious_eats__seriouseats.com__recipes__images__2017__06__20170511-groundnut-soup-vicky-wasik-2-2-e832005ef69c473f8f45a0a2a91f7775.jpg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Soups &amp; Stews</div>
+        <div class="card-name">Groundnut Soup</div>
+        <div class="card-desc">Creamy peanut-based soup cooked with chicken and indigenous spices. A Kumasi classic.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 38</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RICE DISHES -->
+    <div class="menu-card visible" data-cat="rice">
+      <div class="card-img-placeholder bg-rice"><img src="https://eatwellabi.com/wp-content/uploads/2022/11/Jollof-rice-16-500x500.jpg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Rice Dishes</div>
+        <div class="card-name">Jollof Rice</div>
+        <div class="card-desc">Tomato &amp; pepper-cooked long grain rice, served with fried chicken and garden salad.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 30</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="rice">
+      <div class="card-img-placeholder bg-rice"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbtfaYwQr1you-2yATaZ5Vy929SlHbH5c1bebQPYPtCFyh6pMoAzIJ1Y8L__2rIBYf9tcSR8pzWtthwDZBOYovwU9AB5rgYiqEle5v4pE&s=10" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Rice Dishes</div>
+        <div class="card-name">Waakye</div>
+        <div class="card-desc">Rice &amp; beans cooked with dried sorghum leaves, served with shito, fish &amp; spaghetti.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 25</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="rice">
+      <div class="card-img-placeholder bg-rice"><img src="https://nkechiajaeroh.com/wp-content/uploads/2020/12/Nigerian-fried-rice-recipe-main-photo-3.jpg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Rice Dishes</div>
+        <div class="card-name">Fried Rice &amp; Chicken</div>
+        <div class="card-desc">Stir-fried rice with mixed vegetables and eggs, paired with spiced grilled chicken.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 32</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FUFU & BANKU -->
+    <div class="menu-card visible" data-cat="bread">
+      <div class="card-img-placeholder bg-bread"><img src="https://i0.wp.com/www.jamrock.com.gh/wp-content/uploads/2023/02/grilled_tilapia_regular_with_banku_a.jpg?fit=500%2C510&ssl=1" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Fufu &amp; Banku</div>
+        <div class="card-name">Banku &amp; Tilapia</div>
+        <div class="card-desc">Fermented corn &amp; cassava dough with whole grilled tilapia, pepper sauce &amp; onions.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 45</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="bread">
+      <div class="card-img-placeholder bg-bread"><img src="https://i.ytimg.com/vi/qn5jOMbzJKY/maxresdefault.jpg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Fufu &amp; Banku</div>
+        <div class="card-name">Tuo Zaafi (TZ)</div>
+        <div class="card-desc">Northern-style millet/corn porridge served with ayoyo or baobab leaf stew and dried fish.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 28</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-card visible" data-cat="snack">
+      <div class="card-img-placeholder bg-snack"><img src="https://travelfoodatlas.com/wp-content/uploads/2019/08/Ghanaian-Kelewele-fried-plantains-recipe-480x480.jpeg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Snacks</div>
+        <div class="card-name">Kelewele</div>
+        <div class="card-desc">Cubed ripe plantain seasoned with ginger, cayenne &amp; cloves, deep-fried until golden.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 15</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="snack">
+      <div class="card-img-placeholder bg-snack"><img src="https://cdn.ghanaweb.com/imagelib/pics/233/23353111.jpg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Snacks</div>
+        <div class="card-name">Koose</div>
+        <div class="card-desc">Crispy black-eyed pea fritters, a beloved Ghanaian street snack. Served hot with pepper.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 10</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="snack">
+      <div class="card-img-placeholder bg-snack"><img src="https://cheflolaskitchen.com/wp-content/uploads/2015/07/Meat-pie-11-683x1024.jpg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Snacks</div>
+        <div class="card-name">Meat Pie</div>
+        <div class="card-desc">Flaky pastry filled with spiced minced beef, carrots and potatoes. Freshly baked daily.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 12</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-card visible" data-cat="drink">
+      <div class="card-img-placeholder bg-drink"><img src="https://gingerandseasalt.com/wp-content/uploads/2020/05/hibiscus-flower-drink-sobolo.jpg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Drinks</div>
+        <div class="card-name">Sobolo</div>
+        <div class="card-desc">Chilled hibiscus flower drink infused with ginger, cloves and natural sweeteners.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 8</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="drink">
+      <div class="card-img-placeholder bg-drink"><img src="https://i.ytimg.com/vi/WpZu-seZKus/maxresdefault.jpg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Drinks</div>
+        <div class="card-name">Asana</div>
+        <div class="card-desc">Traditional fermented corn drink — lightly tart, refreshing and naturally nourishing.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 7</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="drink">
+      <div class="card-img-placeholder bg-drink"><img src="https://images.immediate.co.uk/production/volatile/sites/30/2024/06/Coconut-water440-c1acff0.jpg" 
+       alt="Food Image" 
+       style="width:100%; height:100%; object-fit:cover;"></div>
+      <div class="card-body">
+        <div class="card-category">Drinks</div>
+        <div class="card-name">Fresh Coconut Water</div>
+        <div class="card-desc">Chilled, straight from the husk — naturally electrolyte-rich and utterly refreshing.</div>
+        <div class="card-footer">
+          <div class="card-price">GH₵ 10</div>
+          <button class="card-order" onclick="callUs()">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-logo">Odo Nyera Fie Kwan</div>
+    <div class="footer-tagline">Authentic Ghanaian Cuisine · Ayeduase, Kumasi</div>
+    <div class="footer-kente"></div>
+    <div class="footer-copy">&copy; 2025 Odo Nyera Fie Kwan. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-card').forEach(card => {
+        card.classList.toggle('visible', cat === 'all' || card.dataset.cat === cat);
+      });
+    }
+    function callUs() {
+      alert('To place an order, please call us at:\n\n📞 0551163422\n\nWe also offer home delivery!');
+    }
+  </script>
+
+</body>
+</html>

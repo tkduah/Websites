@@ -1,0 +1,155 @@
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap');
+
+/* ===== VARIABLES ===== */
+:root {
+  --gold:    #C8922A;
+  --gold-lt: #E8B55A;
+  --brown:   #3B1F0E;
+  --cream:   #FAF3E8;
+  --green:   #3D6B45;
+  --red:     #B83A20;
+  --text:    #2A1A0E;
+  --muted:   #7A5C42;
+  --white:   #FFFFFF;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+  background: rgba(59,31,14,0.97);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  height: 68px;
+  border-bottom: 2px solid var(--gold);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+}
+.nav-logo span { font-style: italic; color: var(--gold-lt); }
+.nav-links { display: flex; gap: 2.2rem; }
+.nav-links a {
+  color: var(--cream);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color .25s, border-color .25s;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--gold-lt); border-color: var(--gold-lt); }
+
+/* ===== SECTION SHARED ===== */
+.section { padding: 5rem 5%; }
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--brown);
+  margin-bottom: 1rem;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.divider {
+  width: 60px; height: 3px;
+  background: var(--gold);
+  margin: 1.2rem 0 2rem;
+}
+.section-lead {
+  max-width: 600px;
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 2px;
+  transition: background .25s, color .25s, transform .2s;
+  cursor: pointer;
+  border: none;
+}
+.btn-gold { background: var(--gold); color: var(--brown); }
+.btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--cream); border: 1.5px solid rgba(250,243,232,0.5); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+/* ===== KENTE STRIPE ===== */
+.kente-stripe {
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold)  0px,  var(--gold)  20px,
+    var(--red)   20px, var(--red)   40px,
+    var(--green) 40px, var(--green) 60px,
+    var(--gold)  60px, var(--gold)  80px
+  );
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--brown);
+  padding: 2.5rem 5%;
+  text-align: center;
+  border-top: 3px solid var(--gold);
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+.footer-tagline { font-size: 0.8rem; color: rgba(250,243,232,0.5); letter-spacing: 0.15em; margin-bottom: 1.2rem; }
+.footer-kente {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold)  0px, var(--gold)  14px,
+    var(--red)   14px,var(--red)   28px,
+    var(--green) 28px,var(--green) 42px,
+    var(--gold)  42px,var(--gold)  56px
+  );
+  margin: 1rem 0;
+}
+.footer-copy { font-size: 0.78rem; color: rgba(250,243,232,0.4); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .nav-links { gap: 1.2rem; }
+  .nav-links a { font-size: 0.75rem; }
+}

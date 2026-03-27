@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Odo Nyera Fie Kwan – Contact Us</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body { padding-top: 68px; }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      min-height: calc(100vh - 68px);
+    }
+
+    /* LEFT PANEL */
+    .contact-info {
+      background: var(--brown);
+      padding: 5rem 5%;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .contact-info::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(200,146,42,0.05) 0, rgba(200,146,42,0.05) 1px, transparent 1px, transparent 40px);
+    }
+    .contact-info .section-title { color: var(--white); position: relative; z-index: 1; }
+    .contact-info .section-label { color: var(--gold-lt); position: relative; z-index: 1; }
+    .contact-info .divider       { position: relative; z-index: 1; }
+    .contact-info > p { color: rgba(250,243,232,0.7); line-height: 1.75; font-size: 0.95rem; position: relative; z-index: 1; margin-bottom: 2.5rem; }
+
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 1.4rem; position: relative; z-index: 1; }
+    .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .info-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: rgba(200,146,42,0.18);
+      border: 1px solid rgba(200,146,42,0.35);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .info-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-lt); margin-bottom: 0.2rem; }
+    .info-val   { font-size: 0.95rem; color: var(--white); }
+
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; margin-top: 0.5rem; }
+    .hours-row  { display: flex; justify-content: space-between; font-size: 0.85rem; color: rgba(250,243,232,0.7); }
+    .hours-row span { color: var(--gold-lt); }
+
+    /* RIGHT PANEL */
+    .contact-form-wrap {
+      padding: 5rem 6%;
+      background: var(--white);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--brown); margin-bottom: 0.4rem; }
+    .form-sub   { font-size: 0.88rem; color: var(--muted); margin-bottom: 2rem; }
+
+    .form-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #E0D5C8;
+      border-radius: 2px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--cream);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-submit {
+      padding: 0.9rem 2.4rem;
+      background: var(--gold);
+      color: var(--white);
+      border: none; border-radius: 2px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase;
+      cursor: pointer; transition: background .2s, transform .2s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--brown); transform: translateY(-2px); }
+
+    .map-placeholder {
+      background: var(--brown);
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      margin-top: 2rem;
+    }
+    .map-text {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(59,31,14,0.85);
+      padding: 0.8rem 1rem;
+      font-size: 0.82rem;
+      color: var(--gold-lt);
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .contact-info    { padding: 3.5rem 5%; }
+      .form-row        { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Odo Nyera <span>Fie Kwan</span></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </nav>
+
+  <div class="contact-wrapper">
+
+    <!-- INFO PANEL -->
+    <div class="contact-info">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Contact <em style="color:var(--gold-lt);">Us</em></h2>
+      <div class="divider"></div>
+      <p>Have a question, want to book a table, or order delivery? Reach out — we're happy to help!</p>
+
+      <ul class="info-list">
+        <li class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-val">0551163422</div>
+          </div>
+        </li>
+        <li class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Location</div>
+            <div class="info-val">Ayeduase, Kumasi<br>Ashanti Region, Ghana</div>
+          </div>
+        </li>
+        <li class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Opening Hours</div>
+            <div class="hours-grid">
+              <div class="hours-row">Mon – Fri <span>7am – 9pm</span></div>
+              <div class="hours-row">Saturday  <span>8am – 10pm</span></div>
+              <div class="hours-row">Sunday    <span>9am – 8pm</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="info-item">
+          <div class="info-icon">🛵</div>
+          <div>
+            <div class="info-label">Delivery</div>
+            <div class="info-val">
+              Ayeduase &amp; surrounding areas<br>
+              <small style="color:rgba(250,243,232,0.5);">Call to confirm your area</small>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- FORM PANEL -->
+    <div class="contact-form-wrap">
+      <div class="form-title">Send Us a Message</div>
+      <div class="form-sub">Fill in the form and we'll get back to you as soon as possible.</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Kofi">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Asante">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="0XX XXX XXXX">
+      </div>
+
+      <div class="form-group">
+        <label>Enquiry Type</label>
+        <select>
+          <option value="">Select an option</option>
+          <option>Table Reservation</option>
+          <option>Delivery Order</option>
+          <option>General Enquiry</option>
+          <option>Feedback</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us how we can help you..."></textarea>
+      </div>
+
+      <button class="form-submit" onclick="submitForm()">Send Message</button>
+
+      <div class="map-placeholder">
+        <span>📍</span>
+        <div class="map-text">Ayeduase, Kumasi — Ashanti Region, Ghana</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-logo">Odo Nyera Fie Kwan</div>
+    <div class="footer-tagline">Authentic Ghanaian Cuisine · Ayeduase, Kumasi</div>
+    <div class="footer-kente"></div>
+    <div class="footer-copy">&copy; 2025 Odo Nyera Fie Kwan. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function submitForm() {
+      alert('Thank you for your message! We will get back to you shortly.\n\nYou can also reach us directly at:\n📞 0551163422');
+    }
+  </script>
+
+</body>
+</html>
